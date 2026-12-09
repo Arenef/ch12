@@ -13,16 +13,11 @@ public class DBContext {
         }
     }
     public static Connection getConnection() throws SQLException {
-        String url = System.getenv("DB_URL");
-        String username = System.getenv("DB_USER");
-        String password = System.getenv("DB_PASSWORD");
+        String dbURL = "jdbc:postgresql://aws-1-ap-southeast-1.pooler.supabase.com:5432/postgres?sslmode=require";
+        String username = "postgres.hwqwgmcffojrvddwrgdq";
+        String password = "helloworldandeveryonee";
 
-        if (url == null || url.isBlank() || username == null || username.isBlank()
-                || password == null || password.isEmpty()) {
-            throw new SQLException("Set DB_URL, DB_USER and DB_PASSWORD before starting the application.");
-        }
-
-        return DriverManager.getConnection(url, username, password);
+        return DriverManager.getConnection(dbURL, username, password);
     }
 
     public static void main(String[] args) {
